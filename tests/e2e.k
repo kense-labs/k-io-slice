@@ -17,5 +17,14 @@ fn main() {
 
     // 03: zero-length slice at exact end
     assert(io_slice::borrow_range(raw, 11, 0, v) == 0 && v.len == 0 && v.valid);
+
+    // 04: negative range, offset past end, invalid extract_view & diagnostics
+    let rc_neg = io_slice::borrow_range(raw, -1, 2, v);
+    assert(rc_neg == 1 && !v.valid);
+    assert(io_slice::slice_diagnostic(0) == "ok");
+    assert(io_slice::slice_diagnostic(rc_neg) == "negative offset or length");
+    assert(io_slice::borrow_range(raw, 20, 1, v) == 2 && !v.valid);
+    var bad_out: u8[>..] = [];
+    assert(io_slice::extract_view(raw, v, bad_out) == 2);
     print("E2E OK");
 }
