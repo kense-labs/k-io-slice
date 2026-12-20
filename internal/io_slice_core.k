@@ -1,4 +1,4 @@
-namespace core;
+namespace io_slice_core;
 import std;
 
 fn copy_span(data: const u8[:], start: i64, len: i64, out: u8[>..]&) {
