@@ -1,6 +1,6 @@
 # k-io-slice
 
-K0016 · 分段视图 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0016 · 分段视图 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界分段字节视图，支持从原始缓冲安全借用子区间并组合嵌套切片，防止负偏移、越界与长度溢出。
 
@@ -11,7 +11,7 @@ K0016 · 分段视图 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import io_slice;`：
 
 ```sh
-k add kense-labs/k-io-slice --version "^0.1.0"
+k add kense-labs/k-io-slice --version "^0.1.1"
 k lock
 k audit
 ```
