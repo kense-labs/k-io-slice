@@ -8,13 +8,13 @@ struct ByteView {
     valid: bool = false,
 }
 
-fn slice_diagnostic(rc: i64) -> const u8[:] {
+inline fn slice_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "negative offset or length"; }
     return "slice out of bounds";
 }
 
-fn borrow_range(data: const u8[:], offset: i64, count: i64, out: ByteView&) -> i64 {
+inline fn borrow_range(data: const u8[:], offset: i64, count: i64, out: ByteView&) -> i64 {
     out = ByteView { .. };
     if offset < 0 || count < 0 {
         return 1;
@@ -29,7 +29,7 @@ fn borrow_range(data: const u8[:], offset: i64, count: i64, out: ByteView&) -> i
     return 0;
 }
 
-fn sub_range(parent: ByteView, offset: i64, count: i64, out: ByteView&) -> i64 {
+inline fn sub_range(parent: ByteView, offset: i64, count: i64, out: ByteView&) -> i64 {
     out = ByteView { .. };
     if !parent.valid || offset < 0 || count < 0 { return 1; }
     if !io_slice_core::check_sub(parent.len, offset, count) { return 2; }
@@ -37,7 +37,7 @@ fn sub_range(parent: ByteView, offset: i64, count: i64, out: ByteView&) -> i64 {
     return 0;
 }
 
-fn extract_view(data: const u8[:], v: ByteView, out: u8[>..]&) -> i64 {
+inline fn extract_view(data: const u8[:], v: ByteView, out: u8[>..]&) -> i64 {
     if !v.valid || v.start < 0 || v.len < 0 || v.start > data.len || v.len > data.len - v.start {
         return 2;
     }
