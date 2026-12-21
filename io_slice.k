@@ -44,3 +44,43 @@ inline fn extract_view(data: const u8[:], v: ByteView, out: u8[>..]&) -> i64 {
     io_slice_core::copy_span(data, v.start, v.len, out);
     return 0;
 }
+
+inline fn as_slice(data: const u8[:], v: ByteView) -> const u8[:] {
+    if !v.valid || v.start < 0 || v.len < 0 || v.start > data.len || v.len > data.len - v.start {
+        return "";
+    }
+    return data[v.start..v.start + v.len];
+}
+
+inline fn split_at(v: ByteView, mid: i64, left: ByteView&, right: ByteView&) -> i64 {
+    left = ByteView { .. };
+    right = ByteView { .. };
+    if !v.valid || mid < 0 { return 1; }
+    if mid > v.len { return 2; }
+    left = ByteView { start: v.start, len: mid, valid: true };
+    right = ByteView { start: v.start + mid, len: v.len - mid, valid: true };
+    return 0;
+}
+
+inline fn trim_prefix(v: ByteView, n: i64, out: ByteView&) -> i64 {
+    out = ByteView { .. };
+    if !v.valid || n < 0 { return 1; }
+    if n > v.len { return 2; }
+    out = ByteView { start: v.start + n, len: v.len - n, valid: true };
+    return 0;
+}
+
+inline fn trim_suffix(v: ByteView, n: i64, out: ByteView&) -> i64 {
+    out = ByteView { .. };
+    if !v.valid || n < 0 { return 1; }
+    if n > v.len { return 2; }
+    out = ByteView { start: v.start, len: v.len - n, valid: true };
+    return 0;
+}
+
+inline fn views_equal(data: const u8[:], a: ByteView, b: ByteView) -> bool {
+    if !a.valid || !b.valid || a.len != b.len { return false; }
+    if a.start < 0 || a.start > data.len || a.len > data.len - a.start { return false; }
+    if b.start < 0 || b.start > data.len || b.len > data.len - b.start { return false; }
+    return data[a.start..a.start + a.len] == data[b.start..b.start + b.len];
+}

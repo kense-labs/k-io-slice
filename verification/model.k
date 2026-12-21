@@ -28,4 +28,25 @@ fn main() {
             }
         }
     }
+    var full = io_slice::ByteView { .. };
+    let _ = io_slice::borrow_range(buf, 0, 5, full);
+    for mid in 0..7 {
+        var l = io_slice::ByteView { .. };
+        var r = io_slice::ByteView { .. };
+        let rc = io_slice::split_at(full, mid, l, r);
+        let want_s = mid <= 5;
+        var ok = true;
+        if want_s {
+            var tp = io_slice::ByteView { .. };
+            var ts = io_slice::ByteView { .. };
+            let _ = io_slice::trim_prefix(full, mid, tp);
+            let _ = io_slice::trim_suffix(full, 5 - mid, ts);
+            ok = rc == 0 && io_slice::views_equal(buf, r, tp) && io_slice::views_equal(buf, l, ts)
+                && io_slice::as_slice(buf, l) == buf[0..mid];
+        } else {
+            ok = rc == 2 && !l.valid && !r.valid;
+        }
+        law(k, want_s, rc == 0, ok);
+        k += 1;
+    }
 }

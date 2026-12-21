@@ -5,8 +5,8 @@ inline fn _k_at(b: const u8[:], i: i64) -> u8 {
     return if i >= 0 && i < b.len { b[i] } else { 0 };
 }
 inline fn copy_span(data: const u8[:], start: i64, len: i64, out: u8[>..]&) {
-    for i in len {
-        out.push(_k_at(data[..], start + i));
+    if len > 0 && start >= 0 && start <= data.len && len <= data.len - start {
+        out.append(data[start..start + len]);
     }
 }
 

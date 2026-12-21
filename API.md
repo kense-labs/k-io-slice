@@ -3,8 +3,15 @@
 建议导入名为 `io_slice`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-borrow_range(input, options) -> Result
-slice_diagnostic(error) -> Diagnostic
+borrow_range(data, offset, count, out&) -> i64
+sub_range(parent, offset, count, out&) -> i64
+extract_view(data, v, out&) -> i64
+as_slice(data, v) -> const u8[:]
+split_at(v, mid, left&, right&) -> i64
+trim_prefix(v, n, out&) -> i64
+trim_suffix(v, n, out&) -> i64
+views_equal(data, a, b) -> bool
+slice_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

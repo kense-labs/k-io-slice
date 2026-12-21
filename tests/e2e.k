@@ -26,5 +26,21 @@ fn main() {
     assert(io_slice::borrow_range(raw, 20, 1, v) == 2 && !v.valid);
     var bad_out: u8[>..] = [];
     assert(io_slice::extract_view(raw, v, bad_out) == 2);
+
+    // 05: as_slice, split_at, trim_prefix, trim_suffix, views_equal
+    var full = io_slice::ByteView { .. };
+    assert(io_slice::borrow_range(raw, 0, raw.len, full) == 0);
+    var lhs = io_slice::ByteView { .. };
+    var rhs = io_slice::ByteView { .. };
+    assert(io_slice::split_at(full, 5, lhs, rhs) == 0);
+    assert(io_slice::as_slice(raw, lhs) == "hello" && io_slice::as_slice(raw, rhs) == "-kense");
+    var tp = io_slice::ByteView { .. };
+    var ts = io_slice::ByteView { .. };
+    assert(io_slice::trim_prefix(rhs, 1, tp) == 0 && io_slice::as_slice(raw, tp) == "kense");
+    assert(io_slice::trim_suffix(lhs, 2, ts) == 0 && io_slice::as_slice(raw, ts) == "hel");
+    var eq_a = io_slice::ByteView { .. };
+    var eq_b = io_slice::ByteView { .. };
+    assert(io_slice::borrow_range("abab", 0, 2, eq_a) == 0 && io_slice::borrow_range("abab", 2, 2, eq_b) == 0);
+    assert(io_slice::views_equal("abab", eq_a, eq_b));
     print("E2E OK");
 }
