@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `d9f9eb34487f5922bfd4d3d8763bb3b4807a4847`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `1ddcc6d00e7194cae3441572fc975a4a73ed6c78`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为有界分段字节视图，支持从原始缓冲安全借用子区间并组合嵌套切片，防止负偏移、越界与长度溢出。
-- [独立判据及枚举](model.k) 生成 144 个观察值，期望为真的有 20 个，为假的有 124 个。
+- [独立判据及枚举](model.k) 生成 151 个观察值，期望为真的有 26 个，为假的有 125 个。
 - 输入边界为缓冲长度 0..5、偏移 -1..6、长度 -1..6 的全组合，核对视图边界与嵌套字节提取一致性。
-- 契约文件 SHA-256 为 `7a3c369274ea4b451d11b52b2c269ef6ac7acad73b7d453b1663f8540d548b98`。
+- 契约文件 SHA-256 为 `4804d547ea2aeecbfb977f57a61bbccc51d27ee3ac4cb8413eee4defc39ba88f`。
 
 ## 结果
 
 ```text
-states: 287 generated, 144 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=143 Evaluate=143
+states: 301 generated, 151 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=150 Evaluate=150
 VERDICT: PASS
-states: 289 generated, 145 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=144 Evaluate=144
+states: 303 generated, 152 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=151 Evaluate=151
 VERDICT: PASS
 ```
 
