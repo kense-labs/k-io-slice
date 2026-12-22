@@ -4,5 +4,12 @@
   "mutant": [
     "if count > data.len - offset",
     "if count >= data.len - offset"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 151,
+    "prefix": 150,
+    "previousFull": 144,
+    "previousSource": "d9f9eb34487f5922bfd4d3d8763bb3b4807a4847",
+    "preservedRowsSha256": "03815a45d70c438ab0adf2ed1bf39258dc6f5606db850e0223b70799a0d24953"
+  }
 }
